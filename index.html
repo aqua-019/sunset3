@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#13406C">
+<meta name="description" content="Sunset Circuit redesign mockup 03 of 3: Field Day. For client review. Nothing is sent or charged.">
+<link rel="icon" href="media/logo.jpg">
+<link rel="apple-touch-icon" href="media/logo.jpg">
+<title>Sunset Circuit Field Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&family=Lexend:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<style>
+/* Direction 03 · Field Day · round 2. The site as a tool: seven views, one tap apart, built phone-first for families
+   and for the team running the day. Signature: a side-on wave of 2,000,000 GPU particles (500,000 on phones) under
+   the header, with a slower band behind it and spray off the crests. Corners are square throughout.
+   Same Sunset Circuit colours. One easing voice: cubic-bezier(.32,.72,0,1) at .5 s. Focus ring outside the palette. */
+:root{color-scheme:light;
+ --bg:#FCFAF8;--surface:#FFFFFF;--surface-2:#ECE7DF;--field:#FFFFFF;--ink:#151C28;--ink-2:#525F7A;--line:#E0DAD1;--line-strong:#8F8778;
+ --coral:#F37149;--coral-hi:#FF9D80;--coral-lo:#E0572E;--on-coral:#151C28;--gold:#FFC61A;--navy:#13406C;--on-navy:#FFFFFF;--deep:#081C45;
+ --focus:#1D4ED8;--err:#B42318;--bar:rgba(19,64,108,.2);--tag-bg:#ECE7DF;--tag-ink:#151C28;
+ --font-d:"Unbounded","Avenir Next","Trebuchet MS",system-ui,sans-serif;--font-b:"Lexend","Segoe UI",system-ui,sans-serif;
+ --r:0;--r-btn:0;--ease:cubic-bezier(.32,.72,0,1);--dur-sheet:.5s}
+h1,h2,h3,h4{letter-spacing:-.02em;line-height:1.15}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100dvh}
+.srail{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:.3rem;padding:1.2rem .9rem;background:var(--navy);color:#fff;--focus:#FFC61A}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:var(--font-d);font-weight:700;font-size:.95rem;line-height:1.15;text-decoration:none;color:#fff;padding:.3rem .5rem 1.2rem}
+.logo img{width:46px;height:46px;display:block}
+.srail a.nv{display:flex;align-items:center;gap:.7rem;min-height:46px;padding:0 .8rem;font-weight:600;text-decoration:none;color:#fff;transition:background-color .2s var(--ease)}
+.srail a.nv:hover{background:rgba(255,255,255,.12)}
+.srail a.nv[aria-current=page]{background:#fff;color:var(--ink)}
+.srail a.nv svg{flex:none}
+.srail .sp{margin-top:auto;font-size:.8rem;opacity:.9;line-height:1.45}
+main{min-width:0;padding-bottom:6rem}
+.vh{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem clamp(1rem,3vw,2.5rem) .9rem}
+.vh h1{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:800}
+.vh p{color:var(--ink-2);font-size:.95rem;margin-top:.2rem}
+.vh-a{display:none;gap:.4rem}
+.band{position:relative;height:140px;overflow:hidden;transition:height .5s var(--ease)}
+.app[data-v=home] .band{height:300px}
+.band canvas{position:absolute;inset:0;width:100%;height:100%}
+.band.no-gl{background:linear-gradient(180deg,rgba(252,250,248,0) 0 45%,#F37149 45% 48%,#13406C 48%,#081C45)}
+.shore-meta{position:absolute;right:.8rem;top:.6rem;display:flex;align-items:center;gap:.6rem;padding:.25rem .3rem .25rem .8rem;background:rgba(8,28,69,.82);color:#fff;font-size:.8rem;font-weight:600}
+.shore-meta small{opacity:.75;font-size:.74rem}
+.shore-meta button{min-height:44px;padding:0 .8rem;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:700;font-size:.8rem}
+.view{padding:0 clamp(1rem,3vw,2.5rem);max-width:1180px}
+.view[hidden]{display:none}
+.view>h2{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:700;margin:2.2rem 0 .9rem}
+.view>.lede{color:var(--ink-2);max-width:62ch;margin-bottom:1.4rem}
+.btn.navy{background:var(--navy);color:#fff} .btn.navy:hover{background:color-mix(in srgb,var(--navy) 86%,#fff)} .btn.navy:active{background:var(--deep)}
+figure.shot{display:grid;gap:.5rem;margin-top:1.4rem} figure.shot img{display:block;width:100%;height:auto} figure.shot figcaption{font-size:.86rem;color:var(--ink-2)}
+
+.next{position:relative;margin-top:-78px;padding:clamp(1.2rem,3vw,2rem);background:var(--coral);color:var(--on-coral);display:grid;grid-template-columns:1fr auto;gap:1rem 2rem;align-items:end;box-shadow:0 18px 40px rgba(8,28,69,.22);--focus:#081C45}
+.next .k{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.next h2{font-size:clamp(1.5rem,3.6vw,2.6rem);font-weight:800;margin:.3rem 0 .4rem}
+.next-a{display:grid;gap:.5rem;justify-items:end;font-weight:700;text-align:right}
+.next .btn{min-height:56px;padding-inline:1.7rem;font-size:1.05rem}
+@media(max-width:720px){.next{grid-template-columns:1fr}.next-a{justify-items:stretch;text-align:left}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;margin-top:1rem}
+.tile{display:grid;gap:.6rem;align-content:start;padding:1.2rem;background:var(--surface);border:1.5px solid var(--line);min-width:0}
+.tile h3{font-size:1.02rem;font-weight:700}
+.tile p{color:var(--ink-2);font-size:.95rem}
+.tile .lnk{justify-self:start;padding-left:0}
+.tile .btn{justify-self:start}
+.tile.wide{grid-column:span 2} @media(max-width:700px){.tile.wide{grid-column:auto}}
+.tile.empty{border-style:dashed;border-color:var(--line-strong)}
+.tile .fld{margin-top:0}
+.podium{display:grid;gap:.35rem}
+.pd{display:grid;grid-template-columns:34px 1fr auto;gap:.6rem;align-items:center;padding:.45rem .6rem;background:var(--surface-2);font-size:.95rem}
+.pd-r{width:30px;height:30px;display:grid;place-items:center;background:#fff;font-weight:800}
+.pd.p1{background:var(--gold)}
+.player-row{display:flex;align-items:center;gap:1rem;color:var(--navy)}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.6rem;counter-reset:st}
+.stops li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:.2rem .8rem;padding:.9rem 1rem;background:var(--surface-2)}
+.stops li::before{content:counter(st);grid-row:span 2;width:32px;height:32px;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:700;font-size:.9rem}
+.stops b{font-weight:700} .stops span{font-size:.9rem;color:var(--ink-2)}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:1.5rem 2.5rem;align-items:start}
+@media(max-width:980px){.cols{grid-template-columns:1fr}}
+.cols h2{font-size:1.05rem;margin:0 0 .8rem}
+.card{padding:clamp(1rem,2.5vw,1.6rem);background:var(--surface);border:1.5px solid var(--line)}
+.card>.q>.fld:first-child{margin-top:0}
+.case{padding:1.1rem 1.2rem;background:var(--surface-2)} .case h3{font-size:1rem;margin-bottom:.3rem} .case p{color:var(--ink-2);font-size:.95rem}
+.offers{display:grid;gap:.6rem;margin-bottom:1rem}
+.offers li{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:.9rem 1rem;border:1.5px solid var(--line);background:var(--surface)}
+.offers b{font-family:var(--font-d);font-size:.95rem} .offers span{grid-column:1/-1;color:var(--ink-2);font-size:.95rem} .offers em{font-style:normal;font-weight:700;white-space:nowrap}
+.arch{display:grid;gap:.5rem}
+.arch a{display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:52px;padding:0 1rem;border:1.5px solid var(--line);background:var(--surface);text-decoration:none;font-weight:600}
+.arch a span{color:var(--ink-2);font-weight:500;font-size:.9rem;text-align:right}
+.page-h{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin:.4rem 0 1.2rem}
+.page-h h2{font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:800}
+.page-h .podium{grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr)}
+@media(max-width:700px){.page-h .podium{grid-auto-flow:row;width:100%}}
+
+/* phone: rail becomes a five-item tab bar */
+.tabbar{display:none}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}.srail{display:none}.vh-a{display:flex}
+ .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);background:var(--navy);padding-bottom:env(safe-area-inset-bottom,0px);--focus:#FFC61A}
+ .tabbar a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:60px;font-size:.7rem;font-weight:600;color:#fff;text-decoration:none;opacity:.8}
+ .tabbar a[aria-current=page]{opacity:1;box-shadow:inset 0 3px 0 var(--gold)}
+ .app[data-v=home] .band{height:220px}
+ .shore-meta span{display:grid;line-height:1.15}
+}
+.dlg-h h2{font-size:1.15rem} .done h2{font-size:1.5rem} .res-card h3,.role h3,.tcard h3{font-size:.95rem} .ev-m h4{font-size:.98rem} .q-done h3{font-size:1.1rem} .est h4{font-size:.9rem}
+.ev-d span,.tot b,.pc{font-size:1.35rem} .sched time{font-size:.98rem} .vol-n b{font-size:1rem}
+.foot{padding:2.5rem clamp(1rem,3vw,2.5rem) 0;color:var(--ink-2);font-size:.88rem;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;align-items:center;max-width:1180px}
+.foot span{flex-basis:100%}
+.foot a,.foot button{color:var(--ink);font-weight:600;background:none;border:0;padding:0;min-height:44px;min-width:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<div class="app" data-v="home">
+ <aside class="srail">
+  <a class="logo" href="#home" aria-label="Sunset Circuit home"><img src="media/logo.jpg" alt="" width="46" height="46">Sunset<br>Circuit</a>
+  <nav aria-label="Views" id="railnav"></nav>
+  <p class="sp">Race. Recharge. Rise.<br>Oceanfront Park, Jacksonville Beach</p>
+ </aside>
+
+ <main id="main">
+  <header class="vh">
+   <div><h1 id="vt" tabindex="-1">Tonight starts at the beach</h1><p id="vs">Sign up, check in, see your score. All from your phone.</p></div>
+   <div class="vh-a"><a class="btn sm alt" href="#faq">FAQ</a><a class="btn sm alt" href="#team">Team</a></div>
+  </header>
+  <div class="band" data-per="D0771 D1865"><canvas id="wave" aria-hidden="true"></canvas>
+   <div class="shore-meta" id="meter"><span><span class="num" data-shore-n>2,000,000</span> particles <small data-shore-note>fixed</small></span><button type="button" data-shore-toggle aria-pressed="false">Pause</button></div></div>
+
+  <section class="view" data-view="home">
+   <div class="next" data-per="PLAW-02 D3815">
+    <div><p class="k">Next Circuit · <span data-sc-bind="days">12 days to go</span></p><h2>Sat, Dec 19 at Oceanfront Park</h2><p>Jacksonville Beach · starts <span data-sc-bind="start">4:00 pm</span> · sunset about 5:29 pm · kids and adults</p></div>
+    <div class="next-a"><span><span data-sc-bind="price">Adults $20 · Youth $10</span><br><span class="num" data-sc-bind="spots">34 of 80 spots left</span></span><button class="btn navy" data-sc-open="reg" data-ev="dec19">Register · <span data-sc-bind="pricetag">$20</span></button></div>
+   </div>
+   <div class="tiles">
+    <article class="tile"><h3>Also on <span class="tag new">New</span></h3><p style="color:var(--ink);font-weight:700">Thu, Dec 17 · Community Circuit</p><p>Free. An email is all it takes.</p><button class="btn sm alt" data-sc-open="reg" data-ev="dec17">Register free</button></article>
+    <article class="tile empty" data-sc-show="unregistered" data-per="D0860"><h3>Your pass</h3><p>Register and your family's check-in pass lives here. One code, one scan, everyone in.</p><button class="lnk" data-sc-open="checkin">See how check-in works</button></article>
+    <article class="tile" data-sc-show="registered" hidden><h3>Your pass</h3><p style="color:var(--ink);font-weight:700" data-sc-bind="regstate"></p><button class="lnk" data-sc-open="checkin">Try scanning it at check-in</button></article>
+    <article class="tile"><h3>Latest results · <span data-sc-bind="resevent">Oct 14, 2026</span></h3><ol class="podium" data-sc="podium"></ol><p class="num" data-sc-show="unknown"><span class="sq" aria-hidden="true"></span>1 result on this board has no name. <button type="button" class="lnk in" data-sc-goto="unknown-jump">Review it</button></p><a class="lnk" href="#results">Open the event page</a></article>
+    <article class="tile wide"><h3>From the start line</h3><div data-sc="reel"></div></article>
+    <article class="tile" data-player data-per="D3624 D6085"><h3>The field-day set</h3><p>Sound stays off until you ask. Made in your browser: a bouncing five-note figure with claps, over surf. It warms the crest of the wave above.</p><div class="player-row"><button type="button" class="btn sm navy" data-sc-sound="field" aria-pressed="false"><span data-sound-label>Play</span> the set</button><span class="wavebars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="fld"><label for="vol">Volume</label><input id="vol" type="range" min="0" max="100" value="56" data-sc-vol></div></article>
+    <article class="tile"><h3>Help out on Dec 19</h3><p><b class="num" style="color:var(--ink)" data-sc-bind="volfilled">13 of 17</b> volunteer spots filled across five roles.</p><a class="lnk" href="#help">Pick a role</a></article>
+    <article class="tile"><h3>Book the Circuit</h3><p>For schools, gyms, conferences and birthday parties. See a price before you ask.</p><a class="lnk" href="#book">Build a quote</a></article>
+    <article class="tile"><h3>Questions</h3><p>Parking, kids, refunds, photos. Nineteen answers in one place.</p><a class="lnk" href="#faq">Read the FAQ</a></article>
+   </div>
+   <h2>From the beach</h2>
+   <div class="media" data-sc="media" data-keys="sep12-plank,c31,c34,a20"></div>
+   <h2>The evening, in order</h2>
+   <ol class="stops" id="stops"></ol>
+  </section>
+
+  <section class="view" data-view="events" hidden>
+   <div class="cols">
+    <div><div data-sc="events"></div><h2 style="margin-top:2rem">Sat, Dec 19, minute by minute</h2><div data-sc="schedule"></div></div>
+    <div><h2>Past events</h2><div class="arch"><a href="#results" data-evk="oct14">Oct 14, 2026 <span>Results · 1 to review</span></a><a href="#results" data-evk="sep12">Sep 12, 2026 <span>Results, photo, video</span></a><a href="#results" data-evk="apr5">Apr 5, 2026 <span>Results</span></a><a href="#results" data-evk="feb22">Feb 22, 2026 <span>Results, photos</span></a></div><p class="hint" style="margin-top:.7rem">Earlier events on the current leaderboard move over the same way.</p>
+     <figure class="shot"><img src="media/c29.jpg" alt="A woman and two children running across the sand" width="1280" height="853" loading="lazy" decoding="async"><figcaption>Kids run too · Jan 2026 · from the current site</figcaption></figure></div>
+   </div>
+  </section>
+
+  <section class="view" data-view="results" hidden>
+   <div class="page-h"><h2><span data-sc-bind="restitle">October Circuit</span> · <span data-sc-bind="resevent">Oct 14, 2026</span></h2><ol class="podium" data-sc="podium" aria-label="Overall top three"></ol></div>
+   <div data-sc="results" data-per="D0838 D0142"></div>
+   <h2>Photos and video from this event</h2>
+   <div class="media" data-sc="evmedia"></div>
+  </section>
+
+  <section class="view" data-view="book" hidden>
+   <div class="cols">
+    <div><ul class="offers" id="offers"></ul><p class="hint smp" style="margin:0 0 1rem">Starting prices for the demo.</p><div class="case"><h3>How Tampa could run · Wed, Feb 24</h3><p>The organizer pays one flat fee and attendees register free, or guests pay an entry fee at sign-up. Either way they use the same sign-up as a public event.</p></div>
+     <figure class="shot"><img src="media/b03.jpg" alt="A large group of adults and children posing on the beach" width="1280" height="960" loading="lazy" decoding="async"><figcaption>Group photo · 2026 · from the current site</figcaption></figure></div>
+    <div class="card" data-sc="quote"></div>
+   </div>
+  </section>
+
+  <section class="view" data-view="help" hidden>
+   <div class="cols">
+    <div><p class="lede" style="color:var(--ink-2);max-width:62ch;margin-bottom:1.2rem">Each event lists the jobs it needs and how many spots are left. Take one in two taps.</p><div data-sc="volunteer"></div></div>
+    <figure class="shot" style="margin-top:0"><img src="media/s7-groupbeach.jpg" alt="Three women smiling for a selfie, one in a Sunset Circuit top" width="1280" height="960" loading="lazy" decoding="async"><figcaption>On the beach · Sept 7, 2025 · from the current site</figcaption></figure>
+   </div>
+  </section>
+
+  <section class="view" data-view="faq" hidden>
+   <p class="lede">The current site links to an FAQ that is not there. This is the page, written from what the site already says.</p>
+   <div data-sc="faq"></div>
+  </section>
+
+  <section class="view" data-view="team" hidden>
+   <p class="lede">Behind a login in the build. Every control here changes the pages your visitors see, with no code and no developer.</p>
+   <div data-sc="team"></div>
+  </section>
+
+  <footer class="foot"><span>Sunset Circuit began as the Bitcoin Dash, and prizes are still paid in bitcoin. Mockup 03 of 3, round 2: prices, times and counts marked Sample are assumed for the demo, and nothing is sent or charged.</span><button type="button" data-sc-open="notes">Design notes</button><a href="#faq">FAQ</a><button type="button" data-sc-open="privacy">Privacy</button><a href="https://sunset-circuit.com/podcast">Podcast</a><a href="https://sunset-circuit.com/sponsors">Sponsors</a></footer>
+ </main>
+</div>
+<nav class="tabbar" aria-label="Views" id="tabnav" data-per="D0212"></nav>
+
+<script src="data.js"></script>
+<script src="records.js"></script>
+<script src="shore.js"></script>
+<script src="ui.js"></script>
+<script>
+(function(){
+ var V=[['home','Home','Tonight starts at the beach','Sign up, check in, see your score. All from your phone.','<path d="M4 11l8-7 8 7v9H4z"/>'],
+  ['events','Events','Events','Find the next one and join in three minutes.','<rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M8 3v4M16 3v4"/>'],
+  ['results','Results','Event results','One page per event: scores, photos and video.','<path d="M5 20V10M12 20V4M19 20v-7"/>'],
+  ['book','Book','Book the Circuit','We bring the course, the timers, the scoring and the music.','<path d="M5 4h14v16l-7-4-7 4z"/>'],
+  ['help','Help out','Volunteer','Named roles, event by event.','<path d="M12 21s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 11c0 5.500-7 10-7 10z"/>'],
+  ['faq','FAQ','Questions and answers','Parking, kids, prices, refunds, photos.','<path d="M5 5h14v11H10l-5 4z"/><path d="M12 13v-.5c0-1.500 2-1.500 2-3a2 2 0 00-4 0"/>'],
+  ['team','Team','Team view','Add events, post results, change the video, switch admission on.','<rect x="9" y="9" width="6" height="6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2 2M16.400 16.400l2 2M5.600 18.400l2-2M16.400 7.600l2-2"/>']];
+ function ic(d){return '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">'+d+'</svg>'}
+ document.getElementById('railnav').innerHTML=V.map(function(v){return '<a class="nv" href="#'+v[0]+'" data-nav="'+v[0]+'">'+ic(v[4])+v[1]+'</a>'}).join('');
+ document.getElementById('tabnav').innerHTML=V.slice(0,5).map(function(v){return '<a href="#'+v[0]+'" data-nav="'+v[0]+'">'+ic(v[4])+v[1]+'</a>'}).join('');
+ document.getElementById('stops').innerHTML=SC.evening.map(function(e){return '<li><b>'+e[0]+'</b><span>'+e[1]+'</span></li>'}).join('');
+ document.getElementById('offers').innerHTML=SC.offers.map(function(o){return '<li><b>'+o.name+'</b><em class="num">from $'+o.base.toLocaleString('en-US')+'</em><span>'+o.line+'</span></li>'}).join('');
+ SCUI.init();
+ var app=document.querySelector('.app'),first=true;
+ function route(){
+  var k=location.hash.slice(1),v=V.filter(function(x){return x[0]===k})[0]||V[0];
+  app.setAttribute('data-v',v[0]);
+  document.querySelectorAll('[data-view]').forEach(function(s){s.hidden=s.getAttribute('data-view')!==v[0]});
+  document.querySelectorAll('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===v[0])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.getElementById('vt').textContent=v[2];document.getElementById('vs').textContent=v[3];
+  document.title=(v[0]==='home'?'':v[2]+' · ')+'Sunset Circuit Field Day';
+  SCUI.art();
+  if(!first){scrollTo(0,0);document.getElementById('vt').focus({preventScroll:true})} first=false;
+ }
+ addEventListener('hashchange',route);route();
+ document.addEventListener('click',function(e){var a=e.target.closest('[data-evk]');
+  if(a){var r=document.querySelector('input[name="res-ev"][value="'+a.getAttribute('data-evk')+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}});
+ var band=document.querySelector('.band'),meter=document.getElementById('meter'),paint;
+ function noGL(){band.classList.add('no-gl');meter.hidden=true}
+ var wave=SCShore.mount(document.getElementById('wave'),{mode:2,pointScale:1.5,count:2000000,countPhone:500000,colors:{cSea:'#13406C',cDeep:'#081C45'},onStats:function(){if(paint)paint()},onLost:noGL});
+ if(!wave.ok)noGL();else paint=SCShore.meter(wave,meter);
+})();
+</script>
+</body>
+</html>
